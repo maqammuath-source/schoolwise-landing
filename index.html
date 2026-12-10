@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schoolwise | نظام الإدارة المدرسية والمحاسبية الشامل - المقام للبرمجيات</title>
+  <meta name="description" content="نظام Schoolwise من المقام للبرمجيات (AL-Maqam Software) - الحل المتكامل لإدارة المدارس في اليمن: محاسبة ذكية، بطاقات طلابية QR، حضور بالمسح، ربط واتساب، ومزامنة هجينة تعمل بدون إنترنت." />
+
+  <!-- وسوم معاينة الرابط عند المشاركة في واتساب وفيسبوك وتيليجرام -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Schoolwise | نظام الإدارة المدرسية والمحاسبية الذكي" />
+  <meta property="og:description" content="إدارة أكاديمية ومحاسبية متكاملة للمدارس: يعمل محلياً وسحابياً بدون توقف، بطاقات QR، حضور بالمسح، مقصف ذكي، وتقارير وشهادات معتمدة." />
+  <meta property="og:image" content="images/03-light.png" />
+
+  <!-- خط تجوال العربي الاحترافي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #060d1f;
+      --navy-900: #0b1630;
+      --navy-800: #122347;
+      --navy-700: #1b3263;
+      --gold-500: #d4af37;
+      --gold-400: #e6c453;
+      --gold-600: #b59020;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --white: #ffffff;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background: rgba(11, 22, 48, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-950));
+      border: 1.5px solid var(--gold-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 900;
+      color: var(--gold-400);
+      font-size: 1.2rem;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-400);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--navy-950);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-400);
+    }
+
+    /* القسم الترحيبي Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #1a3160 0%, var(--navy-900) 48%, var(--navy-950) 100%);
+      color: var(--white);
+      padding: 72px 0 84px;
+      position: relative;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-400);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 span {
+      color: var(--gold-400);
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.12rem;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 22px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--gold-400);
+      font-size: 1.15rem;
+    }
+
+    .highlight-item span {
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    .hero-preview {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-preview img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .preview-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gold-400);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* الأقسام العامة */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head .sub {
+      color: var(--gold-600);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-head h3 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      color: var(--navy-900);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--slate-600);
+      font-size: 1.05rem;
+    }
+
+    /* بطاقات المزايا */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--navy-800);
+      box-shadow: 0 6px 20px rgba(11, 22, 48, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-top-color: var(--gold-500);
+      box-shadow: 0 14px 30px rgba(11, 22, 48, 0.1);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--navy-900);
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      border: 1px solid var(--gold-500);
+    }
+
+    .feature-card h4 {
+      font-size: 1.18rem;
+      color: var(--navy-900);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--slate-600);
+      font-size: 0.96rem;
+    }
+
+    /* قسم المزايا التقنية والتشغيلية */
+    .tech-strip {
+      background: var(--navy-900);
+      color: var(--white);
+      border-top: 2px solid var(--gold-500);
+      border-bottom: 2px solid var(--gold-500);
+    }
+
+    .tech-strip .section-head h3 {
+      color: var(--white);
+    }
+
+    .tech-strip .section-head .sub {
+      color: var(--gold-400);
+    }
+
+    .tech-strip .section-head p {
+      color: #cbd5e1;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .tech-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .tech-box h4 {
+      color: var(--gold-400);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .tech-box p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    /* معرض صور النظام */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .shot-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(11, 22, 48, 0.12);
+      border-color: var(--gold-500);
+    }
+
+    .shot-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--navy-950);
+      overflow: hidden;
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-card:hover .shot-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(11, 22, 48, 0.85);
+      color: var(--gold-400);
+      border: 1px solid var(--gold-500);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .shot-info {
+      padding: 16px 18px;
+    }
+
+    .shot-info h5 {
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .shot-info p {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    /* قسم التواصل وطلب النسخة التجريبية */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      text-align: center;
+      border-top: 3px solid var(--gold-500);
+    }
+
+    .cta-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 24px;
+      padding: 42px 26px;
+    }
+
+    .cta-box h3 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: var(--gold-400);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #e2e8f0;
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .phone-pill {
+      background: rgba(11, 22, 48, 0.85);
+      border: 1px solid var(--gold-500);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer {
+      background: var(--navy-950);
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer strong {
+      color: var(--gold-400);
+    }
+
+    /* نافذة تكبير الصور Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 31, 0.93);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid var(--gold-500);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-caption {
+      color: var(--gold-400);
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* زر واتساب عائم */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #25d366;
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo">
+          <img src="images/logo.png" alt="Schoolwise Logo" onerror="this.style.display='none'; this.parentElement.textContent='M';" />
+        </div>
+        <div class="brand-text">
+          <h1>Schoolwise</h1>
+          <span>المقام للبرمجيات • AL-Maqam Software</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">المزايا الشاملة</a>
+        <a href="#architecture">البنية والتشغيل</a>
+        <a href="#gallery">صور النظام</a>
+        <a href="#contact">اطلب نسختك</a>
+      </nav>
+
+      <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%8A%D8%A9%20Schoolwise" target="_blank" class="btn btn-gold">
+        تواصل واتساب
+      </a>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">✨ مصمم خصيصاً لمدارس الجمهورية اليمنية</div>
+        <h2>نظام الإدارة المدرسية والمحاسبية <span>Schoolwise</span></h2>
+        <p>
+          حلول برمجية متكاملة من <strong>المقام للبرمجيات (AL-Maqam Software)</strong> تجمع بين الإدارة الأكاديمية، المحاسبة الذكية، البطاقات الطلابية الذكية، والمقصف اللانقدي في قاعدة بيانات واحدة تعمل محلياً وسحابياً دون انقطاع.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%86%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise%20%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%86%D8%A7" target="_blank" class="btn btn-gold">
+            اطلب عرضاً تجريبياً الآن
+          </a>
+          <a href="#gallery" class="btn btn-outline">
+            استعراض شاشات النظام
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <strong>مزامنة هجينة</strong>
+            <span>يعمل بكفاءة تامة حتى عند انقطاع الإنترنت</span>
+          </div>
+          <div class="highlight-item">
+            <strong>تعدد الفروع</strong>
+            <span>دفتر حسابات مستقل لكل فرع بقاعدة موحدة</span>
+          </div>
+          <div class="highlight-item">
+            <strong>مطابق للوزارة</strong>
+            <span>ملف طالب متكامل وشهادات وفق النظام الوزاري</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <img src="images/03-light.png" alt="لوحة تحكم نظام Schoolwise" />
+        <div class="preview-caption">لوحة التحكم الرئيسية — مؤشرات الحضور، التحصيل المالي، ونقطة التعادل لحظياً</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المزايا الشاملة -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="sub">لماذا Schoolwise هو خيار مدرستك الأمثل؟</span>
+        <h3>مزايا شاملة تغطي كل تفاصيل المدرسة</h3>
+        <p>من لحظة تسجيل الطالب وطباعة بطاقته الذكية، وحتى استلام الرسوم وإصدار الشهادات والتقارير الختامية.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🪪</div>
+          <h4>البطاقات الطلابية والحضور بالمسح (QR)</h4>
+          <p>تصميم وطباعة بطاقات هوية ذكية للطلاب والعاملين مزودة برمز QR (8 بطاقات في ورقة A4)، مع تسجيل الحضور والانصراف الفوري بالمسح الضوئي.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h4>المحاسبة العامة الذكية (القيود الآلية)</h4>
+          <p>لا حاجة لخبرة محاسبية معقدة؛ يولّد النظام القيود المزدوجة (مدين / دائن) ويرحّلها إلى دفتر الأستاذ والميزانية العمومية تلقائياً عند كل سند قبض أو صرف.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h4>بوابة الطلاب والرسوم والأقساط</h4>
+          <p>فوترة تلقائية للرسوم لجميع الفصول بضغطة زر، مع توزيع الأقساط وإدارة خصومات الإخوة والمنح الدراسية واستلام الدفعات بواجهة سريعة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h4>الربط الآلي بواتساب أولياء الأمور</h4>
+          <p>إرسال سندات القبض (PDF) وإشعارات الحضور والغياب ورسائل التذكير بمواعيد الأقساط تلقائياً إلى واتساب ولي الأمر، مما يرفع نسبة التحصيل والثقة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🥪</div>
+          <h4>المقصف المدرسي الذكي (البيئة اللانقدية)</h4>
+          <p>شراء الطلاب من المقصف عبر بطاقاتهم الذكية (QR / NFC) التي يشحنها ولي الأمر مسبقاً، للقضاء على مشاكل فقدان النقود وتسريع البيع أثناء الفسحة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h4>ملف الطالب والشهادات وفق نظام الوزارة</h4>
+          <p>ملف أكاديمي وسلوكي شامل لكل طالب، وإدارة الدرجات والاختبارات، وإصدار الشهادات المدرسية المعتمدة وفقاً لضوابط ونماذج وزارة التربية والتعليم.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📑</div>
+          <h4>التقارير الأسبوعية والشهرية والمركز المالي</h4>
+          <p>تقارير دورية دقيقة (أسبوعية وشهرية) للحضور والأداء الأكاديمي، وتقارير مالية لحظية للأرباح والخسائر والمديونيات وحركة الصناديق والبنوك.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🏫</div>
+          <h4>الموارد البشرية والرواتب وحسابات المعلمين</h4>
+          <p>ضبط عقود الكادر التعليمي والإداري، وربط الحضور والتأخير بمسير الرواتب في ثوانٍ، مع توفير حسابات وصلاحيات مستقلة لكل معلم لإدخال الدرجات والمتابعة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🗓️</div>
+          <h4>الهيكل الأكاديمي والجدول الذكي</h4>
+          <p>بناء الصفوف والشعب بضغطة زر أو نسخها من عام سابق، وإسناد المواد للمعلمين، وتوليد الجداول الأسبوعية مع منع تعارض حصص المعلمين تلقائياً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم البنية التقنية والتشغيل -->
+  <section id="architecture" class="tech-strip">
+    <div class="container">
+      <div class="section-head">
+        <span class="sub">قوة تقنية مصممة لظروف العمل الواقعية</span>
+        <h3>استقرار، سرعة، وتوسع بلا حدود</h3>
+        <p>بُني نظام Schoolwise ليعمل بسلاسة في أصعب ظروف الشبكة والكهرباء ويدعم نمو مدارسكم.</p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-box">
+          <h4>⚡ تقنية المزامنة الهجينة (لا توقف بعد اليوم)</h4>
+          <p>على عكس الأنظمة السحابية التي تتوقف عند انقطاع الإنترنت، يعمل النظام محلياً داخل المدرسة بكفاءة عالية ويزامن البيانات تلقائياً فور عودة الاتصال.</p>
+        </div>
+
+        <div class="tech-box">
+          <h4>🏢 تعدد الفروع بدفتر حساب مستقل لكل فرع</h4>
+          <p>إدارة عدة فروع للمدرسة من منصة واحدة مع فصل كامل للحسابات المالية والصناديق والتقارير الخاصة بكل فرع على حدة.</p>
+        </div>
+
+        <div class="tech-box">
+          <h4>💻 قاعدة واحدة من الكمبيوتر واللابتوب</h4>
+          <p>يعمل النظام عبر قاعدة بيانات موحدة تتيح للإدارة والمحاسبين والمعلمين العمل المتزامن من أجهزة الكمبيوتر واللابتوب داخل الشبكة أو عن بُعد.</p>
+        </div>
+
+        <div class="tech-box">
+          <h4>📱 الإدارة من راحة يدك (لوحة المدير)</h4>
+          <p>راقب الحصيلة المالية اليومية، ونسب الحضور والغياب، ونقطة التعادل، واعتمد المصروفات والخصومات الاستثنائية في أي وقت ومن أي مكان.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- معرض صور النظام -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="sub">جولة مصوّرة داخل النظام</span>
+        <h3>واجهات عصرية تدعم الوضعين الفاتح والداكن</h3>
+        <p>انقر على أي صورة لتكبيرها واستعراض تفاصيل الشاشة بوضوح كامل.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openLightbox('images/01-login.png', 'بوابة الدخول الآمنة للنظام مع صلاحيات مخصصة لكل مستخدم ومعلم')">
+          <div class="shot-img-wrap">
+            <img src="images/01-login.png" alt="شاشة الدخول" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>بوابة الدخول والصلاحيات</h5>
+            <p>دخول آمن للإدارة والمحاسبين والمعلمين بواجهة نظيفة وسريعة.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/03-light.png', 'لوحة التحكم الرئيسية (الوضع الفاتح) - متابعة الحضور والتحصيل ونقطة التعادل')">
+          <div class="shot-img-wrap">
+            <img src="images/03-light.png" alt="لوحة التحكم الوضع الفاتح" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>لوحة التحكم (الوضع الفاتح)</h5>
+            <p>ملخص فوري للطلاب النشطين، المحصل المالي، الحضور اليومي، ونقطة التعادل.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/02-dark.png', 'لوحة التحكم الرئيسية (الوضع الداكن) لراحة العين أثناء العمل الطويل')">
+          <div class="shot-img-wrap">
+            <img src="images/02-dark.png" alt="لوحة التحكم الوضع الداكن" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>لوحة التحكم (الوضع الداكن)</h5>
+            <p>مظهر ليلي أنيق مع تنبيهات ذكية للنسخ الاحتياطي وحالة الخادم المحلي.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/04-people.png', 'إدارة بيانات الطلاب وأولياء الأمور وحسابات المعلمين')">
+          <div class="shot-img-wrap">
+            <img src="images/04-people.png" alt="المعلمون والطلاب" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>إدارة المعلمين والطلاب والأسر</h5>
+            <p>سجلات متكاملة للطلاب وحسابات محلية مخصصة لكل معلم.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/05-structure.png', 'إعداد الهيكل الأكاديمي والأعوام الدراسية والصفوف بضغطة زر')">
+          <div class="shot-img-wrap">
+            <img src="images/05-structure.png" alt="الهيكل الأكاديمي" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>الهيكل الأكاديمي والأعوام الدراسية</h5>
+            <p>إنشاء المراحل والصفوف والشعب من قوالب جاهزة أو نسخها من عام سابق.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/06-enroll.png', 'تسجيل الطلاب في الصفوف ونقلهم الجماعي مع سجل تدقيق كامل')">
+          <div class="shot-img-wrap">
+            <img src="images/06-enroll.png" alt="تسجيل الطلاب في الصفوف" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>تسجيل وتوزيع الطلاب على الصفوف</h5>
+            <p>تسكين جماعي ونقل بين الصفوف بسهولة تامة ودقة عالية.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/07-subjects.png', 'إدارة المواد الدراسية وإسنادها للمعلمين والصفوف')">
+          <div class="shot-img-wrap">
+            <img src="images/07-subjects.png" alt="المواد وإسناد المعلمين" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>المواد الدراسية وإسناد المعلمين</h5>
+            <p>ربط المواد بالصفوف وتحديد معلم كل مادة مع خيار الإسناد الجماعي.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/08-timetable.png', 'الجدول الدراسي الأسبوعي للصفوف والمعلمين مع منع التعارض تلقائياً')">
+          <div class="shot-img-wrap">
+            <img src="images/08-timetable.png" alt="الجدول الدراسي" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>الجدول الدراسي الذكي</h5>
+            <p>تنظيم الحصص اليومية والفسحة مع منع تضارب مواعيد المعلمين وطباعة الجداول.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/09-cards.png', 'إصدار وطباعة بطاقات الطلاب الذكية المزودة برمز QR')">
+          <div class="shot-img-wrap">
+            <img src="images/09-cards.png" alt="بطاقات الطلاب الذكية" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>بطاقات الطلاب الذكية (QR)</h5>
+            <p>طباعة فورية لبطاقات الطلاب بشعار المدرسة للاستخدام في الحضور والمقصف.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/10-attend.png', 'متابعة الحضور والغياب اليومي والتقارير الأسبوعية والشهرية')">
+          <div class="shot-img-wrap">
+            <img src="images/10-attend.png" alt="الحضور والغياب" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>الحضور والغياب والتقارير الدورية</h5>
+            <p>رصد يومي للحاضرين والغائبين والمتأخرين والمستأذنين ونسب الانضباط لكل صف.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التواصل -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h3>ارتقِ بمدرستك إلى القيادة الرقمية الذكية</h3>
+        <p>تواصل معنا اليوم لحجز عرض تعريفي مباشر أو طلب نسخة تجريبية لمدرستك من فريق <strong>المقام للبرمجيات</strong>.</p>
+
+        <div class="contact-cards">
+          <a href="tel:+967782885782" class="phone-pill">📞 0967 782 885 782</a>
+          <a href="tel:+967711418221" class="phone-pill">📞 0967 711 418 221</a>
+        </div>
+
+        <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
+          <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" class="btn btn-gold">
+            واتساب الرقم الأول (782885782)
+          </a>
+          <a href="https://wa.me/967711418221?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" class="btn btn-outline">
+            واتساب الرقم الثاني (711418221)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="container">
+      <p>جميع الحقوق محفوظة &copy; 2026 <strong>المقام للبرمجيات (AL-Maqam Software)</strong> — نظام الإدارة المدرسية والمحاسبية <strong>Schoolwise</strong></p>
+    </div>
+  </footer>
+
+  <!-- زر واتساب عائم -->
+  <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" class="floating-wa">
+    💬 تواصل مباشر
+  </a>
+
+  <!-- نافذة تكبير الصور -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+  </script>
+
+</body>
+</html>

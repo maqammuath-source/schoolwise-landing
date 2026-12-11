@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Schoolwise | نظام الإدارة المدرسية والمحاسبية الذكي" />
   <meta property="og:description" content="إدارة أكاديمية ومحاسبية متكاملة للمدارس: يعمل محلياً وسحابياً بدون توقف، بطاقات QR، حضور بالمسح، مقصف ذكي، وتقارير وشهادات معتمدة." />
-  <meta property="og:image" content="images/03-light.png" />
+  <meta property="og:image" content="./لقطة الشاشة 04-12-2026 215113.png" />
 
   <!-- خط تجوال العربي الاحترافي -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +46,7 @@
       font-family: 'Tajawal', sans-serif;
       background-color: var(--slate-50);
       color: var(--slate-800);
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: hidden;
     }
 
@@ -77,6 +77,7 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
+      gap: 12px;
     }
 
     .brand {
@@ -87,8 +88,8 @@
     }
 
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--navy-700), var(--navy-950));
       border: 1.5px solid var(--gold-500);
@@ -99,12 +100,14 @@
       font-weight: 900;
       color: var(--gold-400);
       font-size: 1.2rem;
+      flex-shrink: 0;
     }
 
     .brand-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .brand-text h1 {
@@ -253,6 +256,7 @@
       width: 100%;
       border-radius: 12px;
       display: block;
+      cursor: pointer;
     }
 
     .preview-caption {
@@ -278,7 +282,6 @@
       color: var(--gold-600);
       font-weight: 800;
       font-size: 0.95rem;
-      letter-spacing: 0.5px;
       display: block;
       margin-bottom: 6px;
     }
@@ -423,6 +426,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
       transition: transform 0.35s ease;
     }
 
@@ -434,7 +438,7 @@
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(11, 22, 48, 0.85);
+      background: rgba(11, 22, 48, 0.88);
       color: var(--gold-400);
       border: 1px solid var(--gold-500);
       padding: 4px 10px;
@@ -528,7 +532,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(6, 13, 31, 0.93);
+      background: rgba(6, 13, 31, 0.94);
       z-index: 2000;
       align-items: center;
       justify-content: center;
@@ -546,6 +550,7 @@
       border-radius: 12px;
       border: 2px solid var(--gold-500);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
     }
 
     .lightbox-caption {
@@ -554,6 +559,7 @@
       font-weight: 700;
       font-size: 1.05rem;
       text-align: center;
+      max-width: 800px;
     }
 
     .lightbox-close {
@@ -563,12 +569,15 @@
       background: var(--gold-500);
       color: var(--navy-950);
       border: none;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       font-weight: 900;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* زر واتساب عائم */
@@ -613,7 +622,7 @@
     <div class="container nav-wrap">
       <a href="#" class="brand">
         <div class="brand-logo">
-          <img src="images/logo.png" alt="Schoolwise Logo" onerror="this.style.display='none'; this.parentElement.textContent='M';" />
+          <img src="./logo.png" alt="شعار المقام للبرمجيات - Schoolwise" onerror="this.style.display='none'; this.parentElement.textContent='M';" />
         </div>
         <div class="brand-text">
           <h1>Schoolwise</h1>
@@ -628,7 +637,7 @@
         <a href="#contact">اطلب نسختك</a>
       </nav>
 
-      <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%8A%D8%A9%20Schoolwise" target="_blank" class="btn btn-gold">
+      <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%8A%D8%A9%20Schoolwise" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
         تواصل واتساب
       </a>
     </div>
@@ -641,11 +650,11 @@
         <div class="badge">✨ مصمم خصيصاً لمدارس الجمهورية اليمنية</div>
         <h2>نظام الإدارة المدرسية والمحاسبية <span>Schoolwise</span></h2>
         <p>
-          حلول برمجية متكاملة من <strong>المقام للبرمجيات (AL-Maqam Software)</strong> تجمع بين الإدارة الأكاديمية، المحاسبة الذكية، البطاقات الطلابية الذكية، والمقصف اللانقدي في قاعدة بيانات واحدة تعمل محلياً وسحابياً دون انقطاع.
+          حلول برمجية متكاملة من <strong>المقام للبرمجيات (AL-Maqam Software)</strong> تجمع بين الإدارة الأكاديمية والمحاسبة الذكية والبطاقات الطلابية والمقصف اللانقدي في قاعدة بيانات واحدة تعمل محلياً وسحابياً دون انقطاع.
         </p>
 
         <div class="hero-actions">
-          <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%86%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise%20%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%86%D8%A7" target="_blank" class="btn btn-gold">
+          <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%86%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise%20%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%86%D8%A7" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
             اطلب عرضاً تجريبياً الآن
           </a>
           <a href="#gallery" class="btn btn-outline">
@@ -670,7 +679,7 @@
       </div>
 
       <div class="hero-preview">
-        <img src="images/03-light.png" alt="لوحة تحكم نظام Schoolwise" />
+        <img src="./لقطة الشاشة 04-12-2026 215113.png" alt="لوحة تحكم نظام Schoolwise" onclick="openLightbox(this.src, 'لوحة التحكم الرئيسية — مؤشرات الحضور، التحصيل المالي، ونقطة التعادل لحظياً')" />
         <div class="preview-caption">لوحة التحكم الرئيسية — مؤشرات الحضور، التحصيل المالي، ونقطة التعادل لحظياً</div>
       </div>
     </div>
@@ -786,9 +795,9 @@
       </div>
 
       <div class="gallery-grid">
-        <div class="shot-card" onclick="openLightbox('images/01-login.png', 'بوابة الدخول الآمنة للنظام مع صلاحيات مخصصة لكل مستخدم ومعلم')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 214756.png', 'بوابة الدخول الآمنة للنظام مع صلاحيات مخصصة لكل مستخدم ومعلم')">
           <div class="shot-img-wrap">
-            <img src="images/01-login.png" alt="شاشة الدخول" />
+            <img src="./لقطة الشاشة 04-12-2026 214756.png" alt="شاشة الدخول" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -797,9 +806,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/03-light.png', 'لوحة التحكم الرئيسية (الوضع الفاتح) - متابعة الحضور والتحصيل ونقطة التعادل')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215113.png', 'لوحة التحكم الرئيسية (الوضع الفاتح) - متابعة الحضور والتحصيل ونقطة التعادل')">
           <div class="shot-img-wrap">
-            <img src="images/03-light.png" alt="لوحة التحكم الوضع الفاتح" />
+            <img src="./لقطة الشاشة 04-12-2026 215113.png" alt="لوحة التحكم الوضع الفاتح" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -808,9 +817,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/02-dark.png', 'لوحة التحكم الرئيسية (الوضع الداكن) لراحة العين أثناء العمل الطويل')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215202.png', 'لوحة التحكم الرئيسية (الوضع الداكن) لراحة العين أثناء العمل الطويل')">
           <div class="shot-img-wrap">
-            <img src="images/02-dark.png" alt="لوحة التحكم الوضع الداكن" />
+            <img src="./لقطة الشاشة 04-12-2026 215202.png" alt="لوحة التحكم الوضع الداكن" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -819,9 +828,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/04-people.png', 'إدارة بيانات الطلاب وأولياء الأمور وحسابات المعلمين')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215235.png', 'إدارة بيانات الطلاب وأولياء الأمور وحسابات المعلمين')">
           <div class="shot-img-wrap">
-            <img src="images/04-people.png" alt="المعلمون والطلاب" />
+            <img src="./لقطة الشاشة 04-12-2026 215235.png" alt="المعلمون والطلاب" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -830,9 +839,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/05-structure.png', 'إعداد الهيكل الأكاديمي والأعوام الدراسية والصفوف بضغطة زر')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215323.png', 'إعداد الهيكل الأكاديمي والأعوام الدراسية والصفوف بضغطة زر')">
           <div class="shot-img-wrap">
-            <img src="images/05-structure.png" alt="الهيكل الأكاديمي" />
+            <img src="./لقطة الشاشة 04-12-2026 215323.png" alt="الهيكل الأكاديمي" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -841,9 +850,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/06-enroll.png', 'تسجيل الطلاب في الصفوف ونقلهم الجماعي مع سجل تدقيق كامل')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215403.png', 'تسجيل الطلاب في الصفوف ونقلهم الجماعي مع سجل تدقيق كامل')">
           <div class="shot-img-wrap">
-            <img src="images/06-enroll.png" alt="تسجيل الطلاب في الصفوف" />
+            <img src="./لقطة الشاشة 04-12-2026 215403.png" alt="تسجيل الطلاب في الصفوف" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -852,9 +861,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/07-subjects.png', 'إدارة المواد الدراسية وإسنادها للمعلمين والصفوف')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215601.png', 'إدارة المواد الدراسية وإسنادها للمعلمين والصفوف')">
           <div class="shot-img-wrap">
-            <img src="images/07-subjects.png" alt="المواد وإسناد المعلمين" />
+            <img src="./لقطة الشاشة 04-12-2026 215601.png" alt="المواد وإسناد المعلمين" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -863,9 +872,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/08-timetable.png', 'الجدول الدراسي الأسبوعي للصفوف والمعلمين مع منع التعارض تلقائياً')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215635.png', 'الجدول الدراسي الأسبوعي للصفوف والمعلمين مع منع التعارض تلقائياً')">
           <div class="shot-img-wrap">
-            <img src="images/08-timetable.png" alt="الجدول الدراسي" />
+            <img src="./لقطة الشاشة 04-12-2026 215635.png" alt="الجدول الدراسي" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -874,9 +883,9 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/09-cards.png', 'إصدار وطباعة بطاقات الطلاب الذكية المزودة برمز QR')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215735.png', 'إصدار وطباعة بطاقات الطلاب الذكية المزودة برمز QR')">
           <div class="shot-img-wrap">
-            <img src="images/09-cards.png" alt="بطاقات الطلاب الذكية" />
+            <img src="./لقطة الشاشة 04-12-2026 215735.png" alt="بطاقات الطلاب الذكية" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
@@ -885,14 +894,36 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/10-attend.png', 'متابعة الحضور والغياب اليومي والتقارير الأسبوعية والشهرية')">
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215814.png', 'متابعة الحضور والغياب اليومي والتقارير الأسبوعية والشهرية')">
           <div class="shot-img-wrap">
-            <img src="images/10-attend.png" alt="الحضور والغياب" />
+            <img src="./لقطة الشاشة 04-12-2026 215814.png" alt="الحضور والغياب" />
             <span class="zoom-badge">🔍 تكبير</span>
           </div>
           <div class="shot-info">
             <h5>الحضور والغياب والتقارير الدورية</h5>
             <p>رصد يومي للحاضرين والغائبين والمتأخرين والمستأذنين ونسب الانضباط لكل صف.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('./لقطة الشاشة 04-12-2026 215838.png', 'متابعة الرسوم والأقساط والمحاسبة المالية والقيود الآلية')">
+          <div class="shot-img-wrap">
+            <img src="./لقطة الشاشة 04-12-2026 215838.png" alt="المحاسبة والرسوم" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>المحاسبة والرسوم والأقساط</h5>
+            <p>متابعة الأقساط والمديونيات وسندات القبض والصرف مع ترحيل آلي للقيود.</p>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('./1796925644174.jpg', 'بطاقة هوية المقام للبرمجيات — حلول رقمية متكاملة للمؤسسات التعليمية')">
+          <div class="shot-img-wrap">
+            <img src="./1796925644174.jpg" alt="بطاقة المقام للبرمجيات" />
+            <span class="zoom-badge">🔍 تكبير</span>
+          </div>
+          <div class="shot-info">
+            <h5>هوية المقام للبرمجيات (AL-Maqam Software)</h5>
+            <p>تطوير وتشغيل ودعم فني لأنظمة الإدارة والمحاسبة المدرسية.</p>
           </div>
         </div>
       </div>
@@ -912,10 +943,10 @@
         </div>
 
         <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
-          <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" class="btn btn-gold">
+          <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
             واتساب الرقم الأول (782885782)
           </a>
-          <a href="https://wa.me/967711418221?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" class="btn btn-outline">
+          <a href="https://wa.me/967711418221?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             واتساب الرقم الثاني (711418221)
           </a>
         </div>
@@ -931,29 +962,41 @@
   </footer>
 
   <!-- زر واتساب عائم -->
-  <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20Schoolwise" target="_blank" class="floating-wa">
+  <a href="https://wa.me/967782885782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%8A%D8%A9%20Schoolwise" target="_blank" rel="noopener noreferrer" class="floating-wa">
     💬 تواصل مباشر
   </a>
 
   <!-- نافذة تكبير الصور -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="إغلاق نافذة التكبير">&times;</button>
     <img id="lightbox-img" src="" alt="" />
     <div id="lightbox-caption" class="lightbox-caption"></div>
   </div>
 
   <script>
     function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption;
-      document.getElementById('lightbox').classList.add('active');
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      img.alt = caption || 'صورة مكبرة من نظام Schoolwise';
+      cap.textContent = caption || '';
+      lightbox.classList.add('active');
     }
 
     function closeLightbox(e) {
-      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
-        document.getElementById('lightbox').classList.remove('active');
+      const lightbox = document.getElementById('lightbox');
+      if (!e || e.target === lightbox || e.target.classList.contains('lightbox-close')) {
+        lightbox.classList.remove('active');
+        document.getElementById('lightbox-img').src = '';
       }
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
   </script>
 
 </body>
